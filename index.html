@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pivot Point Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+      max-width: 400px;
+      margin: auto;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .input-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    .output {
+      margin-top: 20px;
+      background: white;
+      padding: 15px;
+      border-radius: 6px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+
+    .output p {
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Pivot Point Calculator</h2>
+
+  <div class="input-group">
+    <label for="high">High</label>
+    <input type="number" id="high" step="0.01" placeholder="Enter High">
+  </div>
+
+  <div class="input-group">
+    <label for="low">Low</label>
+    <input type="number" id="low" step="0.01" placeholder="Enter Low">
+  </div>
+
+  <div class="input-group">
+    <label for="close">Close</label>
+    <input type="number" id="close" step="0.01" placeholder="Enter Close">
+  </div>
+
+  <button onclick="calculatePivot()">Calculate</button>
+
+  <div class="output" id="result" style="display:none;">
+    <h3>Results:</h3>
+    <p id="pivot"></p>
+    <p id="s1"></p>
+    <p id="s2"></p>
+    <p id="r1"></p>
+    <p id="r2"></p>
+  </div>
+
+  <script>
+    function calculatePivot() {
+      const high = parseFloat(document.getElementById('high').value);
+      const low = parseFloat(document.getElementById('low').value);
+      const close = parseFloat(document.getElementById('close').value);
+
+      if (isNaN(high) || isNaN(low) || isNaN(close)) {
+        alert('Please enter valid numbers for all fields.');
+        return;
+      }
+
+      const pivot = (high + low + close) / 3;
+      const s1 = (2 * pivot) - high;
+      const r1 = (2 * pivot) - low;
+      const s2 = pivot - (high - low);
+      const r2 = pivot + (high - low);
+
+      document.getElementById('pivot').textContent = `Pivot Point: ${pivot.toFixed(2)}`;
+      document.getElementById('s1').textContent = `Support 1: ${s1.toFixed(2)}`;
+      document.getElementById('s2').textContent = `Support 2: ${s2.toFixed(2)}`;
+      document.getElementById('r1').textContent = `Resistance 1: ${r1.toFixed(2)}`;
+      document.getElementById('r2').textContent = `Resistance 2: ${r2.toFixed(2)}`;
+
+      document.getElementById('result').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>

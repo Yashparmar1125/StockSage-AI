@@ -1,10 +1,11 @@
 'use client'
 
 import { Inter } from 'next/font/google'
-import { ThemeProvider } from 'next-themes'
 import './globals.css'
 import { Analytics } from "@vercel/analytics/react"
-import Footer from '../components/Footer'
+import { ThemeProvider } from '@/contexts/ThemeContext'
+import { AuthProvider } from '@/contexts/AuthContext'
+import { NotificationProvider } from '@/contexts/NotificationContext'
 
 const inter = Inter({ subsets: ['latin'] })
 
@@ -14,16 +15,22 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" suppressHydrationWarning className="h-full bg-[#0A0F1C]">
-      <body className={`${inter.className} h-full bg-[#0A0F1C]`}>
-        <ThemeProvider attribute="class" defaultTheme="dark">
-          <div className="min-h-screen flex flex-col">
-            <div className="flex-grow">
-              {children}
-              <Analytics />
-            </div>
-            <Footer />
-          </div>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <meta name="theme-color" content="#0A0F1C" />
+      </head>
+      <body className={`${inter.className} transition-colors duration-300`}>
+        <ThemeProvider>
+          <AuthProvider>
+            <NotificationProvider>
+              <div className="min-h-screen flex flex-col">
+                <div className="flex-grow">
+                  {children}
+                  <Analytics />
+                </div>
+              </div>
+            </NotificationProvider>
+          </AuthProvider>
         </ThemeProvider>
       </body>
     </html>

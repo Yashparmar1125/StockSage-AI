@@ -8,21 +8,38 @@ from xgboost import XGBRegressor
 from sklearn.metrics import mean_squared_error, r2_score
 import matplotlib.pyplot as plt
 import datetime
+import logging
+from .cache_utils import cache_prediction, cache_technical_indicators, cache_market_data
+
+# Configure logging
+logger = logging.getLogger(__name__)
 
 
+@cache_prediction(timeout=300)  # Cache for 5 minutes
 def predict(ticker):
     end = datetime.datetime.now().date()
     tickns = ticker + ".NS"
     tickbo = ticker + ".BO"
 
     # Step 1: Download Data
+    logger.info(f"Starting prediction for ticker: {ticker}")
+    
     try:
+        logger.info(f"Downloading data for {tickns}")
         data = yf.download(tickns, start="2000-01-01", end=end, interval="1d", progress=False)
         if data.empty:
+            logger.warning(f"No data returned for {tickns}, trying fallback...")
             raise ValueError("No data returned! Trying fallback...")
     except Exception as e:
-        print(f"Error: {e}")
-        data = yf.download(tickbo, start="2000-01-01", end=end, interval="1d", progress=False)
+        logger.error(f"Error downloading data for {tickns}: {e}")
+        try:
+            logger.info(f"Trying fallback ticker: {tickbo}")
+            data = yf.download(tickbo, start="2000-01-01", end=end, interval="1d", progress=False)
+            if data.empty:
+                raise ValueError(f"No data available for ticker: {ticker}")
+        except Exception as fallback_error:
+            logger.error(f"Fallback also failed for {tickbo}: {fallback_error}")
+            raise ValueError(f"Unable to fetch data for ticker: {ticker}")
 
     # Flatten multi-level columns if present
     if isinstance(data.columns, pd.MultiIndex):

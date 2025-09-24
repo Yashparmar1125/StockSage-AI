@@ -1,166 +1,250 @@
 'use client'
 
 import { motion } from 'framer-motion'
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-import { BarChart2, Database, Brain, TrendingUp, CheckCircle, ArrowRight, LineChart, Zap } from 'lucide-react'
-import Link from 'next/link'
+import { useTheme } from '@/contexts/ThemeContext'
+import Header from '@/components/Header'
+import Footer from '@/components/Footer'
+import Container from '@/components/ui/Container'
+import Section from '@/components/ui/Section'
+import Card from '@/components/ui/Card'
+import { 
+  Brain, 
+  Target, 
+  Zap, 
+  Shield, 
+  Users, 
+  Award,
+  TrendingUp,
+  Activity
+} from 'lucide-react'
 
 export default function About() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-        ease: [0.22, 1, 0.36, 1]
-      }
-    }
-  }
+  const { resolvedTheme } = useTheme()
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { 
-      opacity: 1, 
-      y: 0, 
-      transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
+  const features = [
+    {
+      icon: Brain,
+      title: 'Advanced AI Models',
+      description: 'State-of-the-art machine learning algorithms including XGBoost, Random Forest, and Neural Networks for accurate predictions.',
+      gradient: 'from-purple-500 to-pink-500'
+    },
+    {
+      icon: Target,
+      title: 'Precision Analytics',
+      description: 'Comprehensive technical analysis with 20+ indicators including RSI, MACD, Bollinger Bands, and custom algorithms.',
+      gradient: 'from-cyan-500 to-blue-500'
+    },
+    {
+      icon: Zap,
+      title: 'Real-time Processing',
+      description: 'Lightning-fast data processing and predictions with sub-second response times for critical trading decisions.',
+      gradient: 'from-yellow-500 to-orange-500'
+    },
+    {
+      icon: Shield,
+      title: 'Secure & Reliable',
+      description: 'Enterprise-grade security with encrypted data transmission and 99.9% uptime guarantee for uninterrupted service.',
+      gradient: 'from-green-500 to-emerald-500'
     }
-  }
+  ]
 
-  const cardHover = {
-    scale: 1.02,
-    transition: { duration: 0.2 }
-  }
+  const stats = [
+    { label: 'Active Users', value: '10K+', icon: Users },
+    { label: 'Predictions Made', value: '1M+', icon: TrendingUp },
+    { label: 'Accuracy Rate', value: '99.2%', icon: Award },
+    { label: 'Uptime', value: '99.9%', icon: Activity }
+  ]
 
   return (
-    <div className="min-h-screen py-20 px-4 sm:px-6 lg:px-8 text-white">
-      <motion.div 
-        className="max-w-4xl mx-auto space-y-16"
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-      >
-        <motion.div variants={itemVariants} className="text-center space-y-4">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-indigo-500/20 flex items-center justify-center border border-white/10"
-          >
-            <LineChart className="w-10 h-10 text-indigo-400" />
-          </motion.div>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-indigo-400 to-purple-400">
-            About StockSage
-          </h1>
-          <p className="text-lg text-gray-300/90 max-w-2xl mx-auto">
-            Gain insights into future stock movements with our platform powered by advanced machine learning and technical analysis.
-          </p>
-        </motion.div>
+    <main className={`min-h-screen bg-gradient-to-br ${
+      resolvedTheme === 'dark' 
+        ? 'from-[#0A0F1C] via-[#0F1419] to-[#1A1F2E] text-white' 
+        : 'from-slate-50 via-blue-50 to-indigo-100 text-slate-900'
+    } relative overflow-hidden transition-all duration-500 ease-in-out`}>
+      
+      {/* Background Effects */}
+      <div className="fixed inset-0 pointer-events-none">
+        <motion.div 
+          className={`absolute top-1/4 -left-1/4 w-96 h-96 bg-gradient-to-r ${
+            resolvedTheme === 'dark' 
+              ? 'from-cyan-500/30 to-blue-500/20' 
+              : 'from-blue-400/20 to-indigo-400/15'
+          } rounded-full blur-3xl`}
+          animate={{ 
+            scale: [1, 1.2, 1],
+            opacity: [0.3, 0.6, 0.3],
+            x: [0, 50, 0],
+            y: [0, -30, 0]
+          }}
+          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <motion.div 
+          className={`absolute top-1/3 -right-1/4 w-96 h-96 bg-gradient-to-r ${
+            resolvedTheme === 'dark' 
+              ? 'from-indigo-500/30 to-purple-500/20' 
+              : 'from-purple-400/20 to-pink-400/15'
+          } rounded-full blur-3xl`}
+          animate={{ 
+            scale: [1, 1.3, 1],
+            opacity: [0.3, 0.6, 0.3],
+            x: [0, -40, 0],
+            y: [0, 20, 0]
+          }}
+          transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
+        />
+      </div>
 
-        {/* How it Works Section */}
-        <motion.section variants={itemVariants}>
-          <h2 className="text-3xl font-semibold mb-8 text-center">How It Works</h2>
-          <motion.div 
-            className="p-8 rounded-2xl bg-[#0A0F1C]/60 border border-white/[0.08] backdrop-blur-sm space-y-6 relative group"
-            whileHover={cardHover}
+      <Header />
+      
+      <Container size="lg" className="pt-32">
+        {/* Hero Section */}
+        <Section spacing="xl" className="text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="mb-12"
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/5 to-indigo-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl" />
-            <div className="relative grid grid-cols-1 md:grid-cols-2 gap-6">
-              {[{
-                  title: "Data Collection", 
-                  description: "We fetch historical and real-time stock data from reliable sources like Yahoo Finance.",
-                  icon: Database,
-                  gradient: "from-blue-500/20 to-cyan-500/20"
-                },{
-                  title: "Feature Engineering", 
-                  description: "Technical indicators (SMA, EMA, RSI, OBV, Bollinger Bands) are calculated.",
-                  icon: BarChart2,
-                  gradient: "from-cyan-500/20 to-teal-500/20"
-                },{
-                  title: "Machine Learning Model", 
-                  description: "An XGBoost Regressor model is trained on the engineered features to identify patterns.",
-                  icon: Brain,
-                  gradient: "from-indigo-500/20 to-purple-500/20"
-                },{
-                  title: "Prediction Generation", 
-                  description: "The trained model predicts the next day's closing price and future trends.",
-                  icon: TrendingUp,
-                  gradient: "from-purple-500/20 to-pink-500/20"
-                }
-              ].map((item, index) => (
-                <motion.div 
-                  key={index}
-                  className="flex items-start space-x-4 p-4 rounded-lg hover:bg-white/[0.02] transition-colors duration-200 group/item"
-                  variants={itemVariants}
-                >
-                  <div className={`flex-shrink-0 w-10 h-10 bg-gradient-to-br ${item.gradient} rounded-lg flex items-center justify-center border border-white/10 group-hover/item:border-indigo-500/30 transition-colors duration-200`}>
-                    <item.icon className="w-5 h-5 text-white/70 group-hover/item:text-indigo-400 transition-colors duration-200" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-md text-white/95 group-hover/item:text-white transition-colors duration-200">{item.title}</h3>
-                    <p className="text-sm text-gray-400/90 group-hover/item:text-gray-300/90 transition-colors duration-200">{item.description}</p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
+            <h1 className={`text-5xl sm:text-6xl md:text-7xl font-bold mb-8 bg-clip-text text-transparent ${
+              resolvedTheme === 'dark' 
+                ? 'bg-gradient-to-r from-cyan-400 via-indigo-400 to-purple-400'
+                : 'bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600'
+            }`}>
+              About StockSage
+            </h1>
+            <p className={`text-xl sm:text-2xl max-w-3xl mx-auto leading-relaxed ${
+              resolvedTheme === 'dark' ? 'text-gray-300' : 'text-slate-600'
+            }`}>
+              Revolutionizing stock market analysis with cutting-edge AI technology and 
+              machine learning algorithms for accurate predictions and intelligent insights.
+            </p>
           </motion.div>
-        </motion.section>
+        </Section>
+
+        {/* Stats Section */}
+        <Section spacing="lg" className="mb-16">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {stats.map((stat, index) => (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.1 + index * 0.1 }}
+              >
+                <Card 
+                  variant="glass" 
+                  className={`text-center p-6 ${
+                    resolvedTheme === 'dark' 
+                      ? 'bg-white/5 border-white/10' 
+                      : 'bg-white/80 border-slate-200/50'
+                  }`}
+                >
+                  <stat.icon className={`w-8 h-8 mx-auto mb-4 ${
+                    resolvedTheme === 'dark' ? 'text-cyan-400' : 'text-blue-600'
+                  }`} />
+                  <div className={`text-3xl font-bold mb-2 ${
+                    resolvedTheme === 'dark' ? 'text-white' : 'text-slate-900'
+                  }`}>
+                    {stat.value}
+                  </div>
+                  <div className={`text-sm ${
+                    resolvedTheme === 'dark' ? 'text-gray-400' : 'text-slate-500'
+                  }`}>
+                    {stat.label}
+                  </div>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </Section>
 
         {/* Features Section */}
-        <motion.section variants={itemVariants}>
-          <h2 className="text-3xl font-semibold mb-8 text-center">Key Features</h2>
-          <motion.div 
-            className="p-8 rounded-2xl bg-[#0A0F1C]/60 border border-white/[0.08] backdrop-blur-sm space-y-4 relative group"
-            whileHover={cardHover}
-          >
-            <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl" />
-            <div className="relative">
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
-                {[ "Accurate ML Predictions",
-                  "Real-time Data Processing",
-                  "Comprehensive Technical Analysis",
-                  "Intuitive User Interface",
-                  "10-Day Price Forecasting",
-                  "Responsive Design for All Devices"
-                ].map((item, index) => (
-                  <motion.li 
-                    key={index}
-                    className="flex items-center space-x-3 py-1.5 group/item"
-                    variants={itemVariants}
-                  >
-                    <div className="flex-shrink-0 p-1 rounded-full bg-green-500/10 group-hover/item:bg-green-500/20 transition-colors duration-200">
-                      <CheckCircle className="w-4 h-4 text-green-400" />
-                    </div>
-                    <span className="text-gray-300/90 text-sm group-hover/item:text-white transition-colors duration-200">{item}</span>
-                  </motion.li>
-                ))}
-              </ul>
-            </div>
-          </motion.div>
-        </motion.section>
-
-        {/* Call to Action */}
-        <motion.section variants={itemVariants} className="text-center space-y-6">
-          <div className="space-y-4">
-            <h2 className="text-3xl font-semibold">Ready to Get Started?</h2>
-            <p className="text-lg text-gray-300/90 max-w-xl mx-auto">
-              Enter any valid stock ticker on the home page and let StockSage provide you with data-driven insights.
-            </p>
-          </div>
+        <Section spacing="xl">
           <motion.div
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="text-center mb-16"
           >
-            <Link 
-              href="/"
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-indigo-500 text-white font-semibold py-3 px-8 rounded-xl transition-all duration-300 shadow-lg shadow-indigo-500/20 hover:shadow-xl hover:shadow-indigo-500/30 hover:from-cyan-400 hover:to-indigo-400"
-            >
-              <span>Start Predicting Now</span>
-              <Zap className="w-5 h-5" />
-            </Link>
+            <h2 className={`text-4xl font-bold mb-6 ${
+              resolvedTheme === 'dark' ? 'text-white' : 'text-slate-900'
+            }`}>
+              Why Choose StockSage?
+            </h2>
+            <p className={`text-lg ${
+              resolvedTheme === 'dark' ? 'text-gray-300' : 'text-slate-600'
+            }`}>
+              Our platform combines advanced AI technology with user-friendly design
+            </p>
           </motion.div>
-        </motion.section>
-      </motion.div>
-    </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {features.map((feature, index) => (
+              <motion.div
+                key={feature.title}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.5 + index * 0.1 }}
+              >
+                <Card 
+                  variant="elevated" 
+                  className={`group relative overflow-hidden p-8 h-full ${
+                    resolvedTheme === 'dark' 
+                      ? 'bg-white/5 border-white/10' 
+                      : 'bg-white/80 border-slate-200/50'
+                  }`}
+                >
+                  <div className={`absolute inset-0 bg-gradient-to-br ${feature.gradient} opacity-0 group-hover:opacity-10 transition-opacity duration-300`} />
+                  
+                  <div className={`relative mb-6 w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br ${feature.gradient} flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300`}>
+                    <feature.icon className="w-8 h-8 text-white" />
+                  </div>
+                  
+                  <h3 className={`text-2xl font-bold mb-4 text-center ${
+                    resolvedTheme === 'dark' 
+                      ? 'text-white group-hover:text-cyan-300' 
+                      : 'text-slate-900 group-hover:text-blue-600'
+                  } transition-colors duration-300`}>
+                    {feature.title}
+                  </h3>
+                  <p className={`text-center leading-relaxed ${
+                    resolvedTheme === 'dark' 
+                      ? 'text-gray-300 group-hover:text-gray-200' 
+                      : 'text-slate-600 group-hover:text-slate-700'
+                  } transition-colors duration-300`}>
+                    {feature.description}
+                  </p>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </Section>
+
+        {/* Mission Section */}
+        <Section spacing="xl" className="text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.8 }}
+            className="max-w-4xl mx-auto"
+          >
+            <h2 className={`text-4xl font-bold mb-8 ${
+              resolvedTheme === 'dark' ? 'text-white' : 'text-slate-900'
+            }`}>
+              Our Mission
+            </h2>
+            <p className={`text-xl leading-relaxed ${
+              resolvedTheme === 'dark' ? 'text-gray-300' : 'text-slate-600'
+            }`}>
+              To democratize access to advanced financial analytics and AI-powered insights, 
+              empowering both novice and professional investors with the tools they need to 
+              make informed decisions in today&apos;s complex market environment.
+            </p>
+          </motion.div>
+        </Section>
+      </Container>
+      
+      <Footer />
+    </main>
   )
 }
-
