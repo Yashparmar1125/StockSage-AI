@@ -25,6 +25,7 @@ export default function Home() {
   const { resolvedTheme } = useTheme()
   const { addNotification } = useNotifications()
   
+  /* eslint-disable @typescript-eslint/no-unused-vars */
   // Example notification usage
   const showNotification = () => {
     addNotification({
